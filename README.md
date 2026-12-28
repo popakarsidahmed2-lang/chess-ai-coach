@@ -30,10 +30,10 @@ This is a static GitHub Pages app. Gemini requests are made directly from the br
 ## Technical notes
 
 - Chess rules: chess.js 1.4.0 via jsDelivr ES module.
-- Engine: Stockfish 16 lite single-thread build loaded in a Web Worker from jsDelivr.
+- Engine: Stockfish.js 19.0.2 lite single-threaded WASM build, loaded by a same-origin worker bootstrap; its matching WASM file is fetched from jsDelivr.
 - Coach: Gemini API model `gemini-3.5-flash-lite`.
 - Hosting: GitHub Pages; no Termux server or Python runtime is needed for the hosted app.
 
-The engine needs the CDN worker script to load. Some browser/network combinations may block third-party workers; if the status says the engine is unavailable, check the network and browser's content restrictions.
+The engine's first load downloads its JavaScript worker and approximately 1.8 MB WASM file from jsDelivr. The same-origin `stockfish-worker.js` bootstrap passes the exact WASM URL using the worker URL hash, following Stockfish.js's browser loader convention. The initial load may take longer on a slow mobile connection; allow up to one minute before the app reports a startup timeout.
 
 Move classifications are engine estimates at fixed search depths, not official Chess.com/Lichess ratings. Longer PGNs take longer because each move is analyzed separately.
