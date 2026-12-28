@@ -13,7 +13,8 @@ https://popakarsidahmed2-lang.github.io/chess-ai-coach/
 - Import PGN, analyze each half-move, and inspect the position before a move.
 - Gemini coach chat with the current FEN, move list, and engine evaluation.
 - Voice input for speaking questions to the coach, plus spoken coach replies (where browser speech recognition is available).
-- Spoken move-by-move game review with pause/stop controls and individual replay buttons.
+- Separate analysis board with step-by-step move navigation, engine-best alternative squares highlighted, and automatic spoken explanations after each step.
+- Gemini-generated expressive TTS voice for review narration, with device speech synthesis as a fallback.
 - Move labels: Best, Excellent, Good, Inaccuracy, Mistake, and Blunder, with an engine-based explanation and suggested alternative.
 - Saves the current game, coach chat, and Gemini key in the current browser's local storage.
 
@@ -41,4 +42,4 @@ This is a static GitHub Pages app. Gemini requests are made directly from the br
 
 The engine's first load downloads its JavaScript worker and approximately 1.8 MB WASM file from unpkg. The same-origin `stockfish-worker.js` bootstrap passes the exact WASM URL using the worker URL hash, following Stockfish.js's browser loader convention. The initial load may take longer on a slow mobile connection; allow up to one minute before the app reports a startup timeout.
 
-Move classifications are approximate engine-based labels at fixed search depths, not official Chess.com/Lichess ratings. Brilliant/Great labels are intentionally not assigned automatically because those require more than a simple evaluation-loss threshold. Voice playback uses the device/browser speech synthesizer. Microphone recognition support varies by browser and may use an online recognition service; text chat remains available as a fallback. Longer PGNs take longer because each move is analyzed separately, and spoken review adds the time needed to read each explanation.
+Move classifications are approximate engine-based labels at fixed search depths, not official Chess.com/Lichess ratings. Brilliant/Great labels are intentionally not assigned automatically because those require more than a simple evaluation-loss threshold. Review narration prefers Gemini 3.8 Flash TTS with an expressive coach delivery and falls back to the device/browser speech synthesizer if TTS is unavailable. Microphone recognition support varies by browser and may use an online recognition service; text chat remains available as a fallback. Longer PGNs take longer because each move is analyzed separately, and spoken review adds the time needed to read each explanation.
