@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101815">
+  <title>Chess Coach</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/1.4.0/chess.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><div class="eyebrow">YOUR PERSONAL CHESS TRAINER</div><h1>Chess Coach</h1></div>
+    <span class="engine-status" id="engineStatus"><i></i> Engine loading</span>
+  </header>
+  <main class="layout">
+    <section class="play-column">
+      <div class="toolbar">
+        <div class="tabs"><button class="tab active" data-tab="play">Play</button><button class="tab" data-tab="analysis">Analysis</button></div>
+        <select id="difficulty" aria-label="Opponent difficulty">
+          <option value="1">Beginner</option><option value="5" selected>Club player</option><option value="10">Advanced</option><option value="15">Expert</option>
+        </select>
+      </div>
+      <div class="board-wrap"><div id="board" aria-label="Chess board"></div></div>
+      <div class="board-actions">
+        <button id="newGame" class="primary">New game</button><button id="undo">Undo</button><button id="flip">Flip</button>
+      </div>
+      <div class="eval-panel"><div class="eval-head"><b>ENGINE EVALUATION</b><span id="evalText">Ready</span></div><div class="eval-track"><div id="evalBar"></div></div><div id="bestLine" class="muted">Make a move to begin.</div></div>
+      <div class="moves-panel"><div class="section-head"><b>Move history</b><button id="copyPgn" class="text-button">Copy PGN</button></div><div id="moves" class="moves">No moves yet.</div></div>
+    </section>
+    <aside class="side-column">
+      <section class="panel coach-panel">
+        <div class="section-head"><div><div class="eyebrow">AI ASSISTANT</div><h2>Coach</h2></div><span class="coach-dot">● Online</span></div>
+        <div id="chat" class="chat"><div class="bubble coach">Hey! I'm your chess coach. Ask me about a position, a plan, or a move. I'll explain the ideas rather than just throwing engine numbers at you.</div></div>
+        <div class="quick-prompts"><button data-prompt="What is my main weakness in this position?">My weakness?</button><button data-prompt="Explain the current position simply.">Explain position</button><button data-prompt="Give me a strategic plan, but don't reveal a move.">Find a plan</button></div>
+        <form id="chatForm" class="chat-form"><textarea id="question" rows="2" placeholder="Ask your coach..." aria-label="Message coach"></textarea><button class="primary" type="submit">Send</button></form>
+        <details class="key-settings"><summary>Gemini API key settings</summary><p class="muted">The key is kept only in this browser tab and sent directly to Google when you chat. Don't publish a site containing your personal key.</p><input id="apiKey" type="password" autocomplete="off" placeholder="Paste Gemini API key"><button id="saveKey">Use key</button><span id="keyStatus" class="muted">No key entered</span></details>
+      </section>
+      <section class="panel analysis-panel">
+        <div class="section-head"><div><div class="eyebrow">GAME REVIEW</div><h2>Analyze a game</h2></div></div>
+        <p class="muted">Import a PGN to review the game. The engine evaluates positions and the coach can explain the critical moments.</p>
+        <textarea id="pgnInput" rows="5" placeholder="Paste PGN here..."></textarea>
+        <div class="inline-actions"><button id="loadPgn">Load PGN</button><button id="analyzeGame" class="primary">Analyze game</button></div>
+        <div id="analysisOutput" class="analysis-output muted">Your review will appear here.</div>
+      </section>
+    </aside>
+  </main>
+  <footer>Runs as a static website. Requires internet for Stockfish, chess.js and Gemini.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
